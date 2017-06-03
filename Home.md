@@ -1,0 +1,34 @@
+# String formats
+
+General syntax of formatting strings is taken from Python's string.format, see [python documentation](https://docs.python.org/2/library/string.html#format-examples).
+Shortly speaking, variable substitutions are denoted by braces (`{}`). 
+
+There are several ways of how variable placeholders can be matched with provided values:
+
+* If you place just empty braces `{}`, this will refer to variables by position. All empty placeholders are automatically numbered starting from 0; so for example `{}, {}, {}` is exactly the same as `{0}, {1}, {2}`.
+* You can number placeholders by yourself.
+* You can give names to your placeholders, like in `Hello, {name}!`. Only alphanumeric names are valid for now.
+* Numbered placeholders will work for variable containers that address their contents by index, including `Single`, tuples and lists.
+* Named placeholders will work for variable containers that address their contents by name, including `[(Text, a)]`, `Map Text a`.
+
+# Variable formats
+
+For each placeholder, you can specify formatting rules for variable which will be placed there, after the colon in the braces. Valid examples are `{1:8.4}`, `{:>8}`.
+
+Exact syntax of variable format specification depends on type of variable which you are going to use. If you specify format incorrectly, there will be an error.
+
+## Generic format
+
+This syntax can be used for integers, floats and strings:
+
+    [[fill]align][sign][#][width][.precision][radix]
+
+where:
+
+* fill - padding character (space by default)
+* align - alignment indicator (`<`, `>`, or `^`)
+* sign - when to show number's sign (`+`, `-`, or space)
+* `#` - if specified, then for hexadecimal numbers the leading `0x` will be added
+* width - minimum length of the field
+* precision - number of decimal places after point, for floatting-point numbers
+* radix - `h` or `x` for hexadecimal, `d` for decimal (default).
