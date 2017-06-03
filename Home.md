@@ -60,5 +60,5 @@ For time/date types from Data.Time, there is special syntax defined in [Data.Tim
 
 Valid examples are:
 
-    format "time: {:%H:%M:%S}" time ==> "time: 19:06:01"
-    format "time: {:%H:%M:%S %Z}" time ==> "time: 19:06:01 YEKT"
+    format "time: {:%H:%M:%S}" (Single time) ==> "time: 19:06:01"
+    format "time: {:%H:%M:%S %Z}" (Single time) ==> "time: 19:06:01 YEKT"
