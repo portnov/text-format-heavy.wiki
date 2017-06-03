@@ -53,3 +53,12 @@ Valid examples are:
 
     format "default: {}" (Single True) ==> "default: true"
     format "enable: {:yes:no}" (Single False) ==> "enable: no"
+
+## Time formats
+
+For time/date types from Data.Time, there is special syntax defined in [Data.Time.Format](https://hackage.haskell.org/package/time-1.8.0.2/docs/Data-Time-Format.html). 
+
+Valid examples are:
+
+    format "time: {:%H:%M:%S}" time ==> "time: 19:06:01"
+    format "time: {:%H:%M:%S %Z}" time ==> "time: 19:06:01 YEKT"
