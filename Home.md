@@ -7,7 +7,9 @@ There are several ways of how variable placeholders can be matched with provided
 
 * If you place just empty braces `{}`, this will refer to variables by position. All empty placeholders are automatically numbered starting from 0; so for example `{}, {}, {}` is exactly the same as `{0}, {1}, {2}`.
 * You can number placeholders by yourself.
+* You can place numbered placeholders in any order you want.
 * You can give names to your placeholders, like in `Hello, {name}!`. Only alphanumeric names are valid for now.
+* You can use one variable several times, or not use it at all.
 * Numbered placeholders will work for variable containers that address their contents by index, including `Single`, tuples and lists.
 * Named placeholders will work for variable containers that address their contents by name, including `[(Text, a)]`, `Map Text a`.
 
@@ -30,5 +32,24 @@ where:
 * sign - when to show number's sign (`+`, `-`, or space)
 * `#` - if specified, then for hexadecimal numbers the leading `0x` will be added
 * width - minimum length of the field
-* precision - number of decimal places after point, for floatting-point numbers
+* precision - number of decimal places after point, for floating-point numbers
 * radix - `h` or `x` for hexadecimal, `d` for decimal (default).
+
+Valid examples are:
+
+    format "hex: {:#x}" (Single 17) ==> "hex: 0x11"
+    format "center: <{0:^10}>" (Single "hello") ==> "center: <   hello  >"
+    format "float: {:+6.4}" (Single 2.718281828) ==> "float: +2.7183"
+
+## Boolean format
+
+For Bool values, there is special format syntax:
+
+    true:false
+
+where "true" is what you want to see for True and "false" is what you want to see for False. Colon can be replaced with semicolon or comma.
+
+Valid examples are:
+
+    format "default: {}" (Single True) ==> "default: true"
+    format "enable: {:yes:no}" (Single False) ==> "enable: no"
