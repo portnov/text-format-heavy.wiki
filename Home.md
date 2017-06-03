@@ -1,3 +1,5 @@
+For general description, see [README](https://github.com/portnov/text-format-heavy/blob/master/README.md).
+
 # String formats
 
 General syntax of formatting strings is taken from Python's string.format, see [python documentation](https://docs.python.org/2/library/string.html#format-examples).
