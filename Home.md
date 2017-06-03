@@ -62,3 +62,4 @@ Valid examples are:
 
     format "time: {:%H:%M:%S}" (Single time) ==> "time: 19:06:01"
     format "time: {:%H:%M:%S %Z}" (Single time) ==> "time: 19:06:01 YEKT"
+    format "default: {}" (Single time) ==> "default: Sat,  3 Jun 2017 19:06:00 YEKT"
