@@ -56,6 +56,21 @@ Valid examples are:
     format "default: {}" (Single True) ==> "default: true"
     format "enable: {:yes:no}" (Single False) ==> "enable: no"
 
+## Maybe formats
+
+For `Maybe a` values, there is special format syntax supported:
+
+    someformat|nothing
+
+where `someformat` is the format specification for `a`, and `nothing` is a string which you want to see for `Nothing`.
+If `|nothing` part is not specified, then `Nothing` value will be rendered as empty string.
+
+Valid examples are:
+
+    format "Value: {:.3|<undefined>}." (Single 2.718281828) ==> "Value: 2.718."
+    format "Value: {:.3|<undefined>}." (Single (Nothing :: Maybe Float)) ==> "Value: <undefined>."
+    format "Value: {:.3}." (Single (Nothing :: Maybe Float)) ==> "Value: ."
+
 ## Time formats
 
 For time/date types from Data.Time, there is special syntax defined in [Data.Time.Format](https://hackage.haskell.org/package/time-1.8.0.2/docs/Data-Time-Format.html). 
