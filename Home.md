@@ -43,7 +43,7 @@ Valid examples are:
     format "hex: {:#x}" (Single 17) ==> "hex: 0x11"
     format "center: <{0:^10}>" (Single "hello") ==> "center: <   hello  >"
     format "float: {:+6.4}" (Single 2.718281828) ==> "float: +2.7183"
-    format "capitalization: {|~u}" (Single "hello world") ==> "capitalization: Hello World"
+    format "capitalization: {:~u}" (Single "hello world") ==> "capitalization: Hello World"
 
 ## Boolean format
 
