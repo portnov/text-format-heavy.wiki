@@ -25,7 +25,7 @@ Exact syntax of variable format specification depends on type of variable which 
 
 This syntax can be used for integers, floats and strings:
 
-    [[fill]align][sign][#][width][.precision][radix]
+    [[fill]align][sign][#][width][.precision][radix][~convert]
 
 where:
 
@@ -36,12 +36,14 @@ where:
 * width - minimum length of the field
 * precision - number of decimal places after point, for floating-point numbers
 * radix - `h` or `x` for hexadecimal, `d` for decimal (default).
+* convert - text conversion. Supported are: `u` - make upper case, `l` - make lower case, `t` - make title case (captialize all words). This is supported only for string variables.
 
 Valid examples are:
 
     format "hex: {:#x}" (Single 17) ==> "hex: 0x11"
     format "center: <{0:^10}>" (Single "hello") ==> "center: <   hello  >"
     format "float: {:+6.4}" (Single 2.718281828) ==> "float: +2.7183"
+    format "capitalization: {|~u}" (Single "hello world") ==> "capitalization: Hello World"
 
 ## Boolean format
 
