@@ -15,6 +15,12 @@ There are several ways of how variable placeholders can be matched with provided
 * Numbered placeholders will work for variable containers that address their contents by index, including `Single`, tuples and lists.
 * Named placeholders will work for variable containers that address their contents by name, including `[(Text, a)]`, `Map Text a`.
 
+## Other string formats
+
+Internal structure of string format is described by data type `Format`. It is possible to parse Format from a string using some another syntax.
+
+There are more than one commonly used formatting string syntaxes. In the module `Data.Text.Format.Parse.Shell` another widely used syntax is defined. In this shell-like syntax, variable substitution is defined by the dollar sign: `"Hello, $name!"`. It is possible to use braces, like in shell: `"Hello, ${name}!"`. Numbered and automatically numbered placeholders are also supported. 
+
 # Variable formats
 
 For each placeholder, you can specify formatting rules for variable which will be placed there, after the colon in the braces. Valid examples are `{1:8.4}`, `{:>8}`.
